@@ -50,8 +50,8 @@ if ($existing) {
 $hashed_password = password_hash($password, PASSWORD_BCRYPT);
 
 $stmt = $pdo->prepare("INSERT INTO students 
-    (student_id, last_name, first_name, middle_name, course, course_level, email, address, password) 
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    (student_id, last_name, first_name, middle_name, course, course_level, email, address, password, sessions) 
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 30)");
 
 $stmt->execute([
     $student_id,

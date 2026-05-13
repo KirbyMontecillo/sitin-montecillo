@@ -17,6 +17,16 @@ if (empty($student_id) || empty($password)) {
     exit();
 }
 
+// Admin check
+if ($student_id === 'admin' && $password === 'admin123') {
+    $_SESSION['student_id'] = 'admin';
+    $_SESSION['role']       = 'admin';
+    $_SESSION['success']    = "Welcome, Admin! You have logged in successfully.";
+    header("Location: ../admin/dashboard.php");
+    exit();
+}
+
+// Student check
 $stmt = $pdo->prepare("SELECT * FROM students WHERE student_id = ?");
 $stmt->execute([$student_id]);
 $student = $stmt->fetch();
@@ -33,10 +43,12 @@ if (!password_verify($password, $student['password'])) {
     exit();
 }
 
-$_SESSION['student_id']  = $student['student_id'];
-$_SESSION['first_name']  = $student['first_name'];
-$_SESSION['last_name']   = $student['last_name'];
-$_SESSION['course']      = $student['course'];
+$_SESSION['student_id'] = $student['student_id'];
+$_SESSION['first_name'] = $student['first_name'];
+$_SESSION['last_name']  = $student['last_name'];
+$_SESSION['course']     = $student['course'];
+$_SESSION['role']       = 'student';
+$_SESSION['success']    = "Welcome, " . htmlspecialchars($student['first_name']) . "! You have logged in successfully.";
 
 header("Location: ../dashboard.php");
 exit();
